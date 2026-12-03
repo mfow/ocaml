@@ -155,6 +155,12 @@ Working version
 
 ### Bug fixes:
 
+- mfow/ocaml#1: on Windows, allocate the sentinel of the runtime's
+  allocation pool with _aligned_malloc like the other pool blocks, so that
+  OCAMLRUNPARAM=c no longer corrupts the heap at exit when
+  caml_stat_destroy_pool frees it with _aligned_free.
+  (Michael Fowlie)
+
 - #15252, #15368, #15369, #15371, #15380: check arguments to Unix.kill, waitpid,
   alarm, mktime and Sys.signal before narrowing. Unix.alarm rejects negative
   delays. On Unix, getpwuid, getgrgid, setuid, setgid and initgroups
