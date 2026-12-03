@@ -705,7 +705,14 @@ static void unlink_pool_block(struct pool_block *pb)
 CAMLexport void caml_stat_create_pool(void)
 {
   if (pool == NULL) {
+    /* caml_stat_destroy_pool frees this sentinel together with the other
+       blocks of the ring, so it must come from the same allocator as them
+       (see caml_stat_alloc_noexc). */
+#ifdef _WIN32
+    pool = _aligned_malloc(sizeof(struct pool_block), pool_block_align);
+#else
     pool = malloc(sizeof(struct pool_block));
+#endif
     if (pool == NULL)
       caml_fatal_error("Fatal error: out of memory.\n");
     pool->next = pool;
